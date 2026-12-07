@@ -1,3 +1,13 @@
+// Load cookieless website traffic & behavior telemetry without modifying static HTML pages
+(function () {
+    const current = document.currentScript && document.currentScript.src;
+    const analyticsSrc = current ? current.replace(/main\.js(?:\?.*)?$/, 'analytics.js') : 'scripts/analytics.js';
+    const s = document.createElement('script');
+    s.src = analyticsSrc;
+    s.defer = true;
+    document.head.appendChild(s);
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
     
     // Initialize Lucide Icons
