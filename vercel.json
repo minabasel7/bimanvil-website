@@ -1,4 +1,17 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.bimanvil.com"
+        }
+      ],
+      "destination": "https://bimanvil.com/$1",
+      "permanent": true
+    }
+  ]
 }
