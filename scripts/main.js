@@ -58,32 +58,96 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 3. Workspace Tabs Switcher
+    // 3. Workspace Tabs Switcher + Lightbox UI Inspector
     const wsTabButtons = document.querySelectorAll('.ws-tab-btn');
     const wsPanels = document.querySelectorAll('.ws-panel');
 
+    function activateWorkspaceTab(targetId) {
+        wsTabButtons.forEach(b => {
+            b.classList.toggle('active', b.getAttribute('data-target') === targetId);
+        });
+        wsPanels.forEach(panel => {
+            panel.classList.toggle('active', panel.id === targetId);
+        });
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    }
+
     wsTabButtons.forEach(btn => {
         btn.addEventListener('click', () => {
-            const targetId = btn.getAttribute('data-target');
-            
-            // Toggle Tab Buttons
-            wsTabButtons.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            // Toggle Panels
-            wsPanels.forEach(panel => {
-                panel.classList.remove('active');
-                if (panel.id === targetId) {
-                    panel.classList.add('active');
-                }
-            });
-
-            // Re-render any icons inside freshly active panel
-            if (window.lucide) {
-                lucide.createIcons();
-            }
+            activateWorkspaceTab(btn.getAttribute('data-target'));
         });
     });
+
+    const lightbox = document.getElementById('wsLightbox');
+    const lbImg = document.getElementById('wsLightboxImg');
+    const lbTitle = document.getElementById('wsLightboxTitle');
+    const lbCount = document.getElementById('wsLightboxCount');
+    const lbClose = document.getElementById('wsLightboxClose');
+    const lbPrev = document.getElementById('wsLightboxPrev');
+    const lbNext = document.getElementById('wsLightboxNext');
+    const triggers = Array.from(document.querySelectorAll('.ws-showcase-trigger'));
+
+    if (lightbox && lbImg && triggers.length > 0) {
+        let activeIdx = 0;
+
+        function renderLightbox(index) {
+            activeIdx = (index + triggers.length) % triggers.length;
+            const tr = triggers[activeIdx];
+            const img = tr.querySelector('img');
+            const panel = tr.closest('.ws-panel');
+            if (img) {
+                lbImg.src = img.getAttribute('src') || '';
+                lbImg.alt = img.getAttribute('alt') || '';
+            }
+            if (lbTitle) {
+                lbTitle.textContent = tr.getAttribute('data-ws-title') || 'Workspace UI Preview';
+            }
+            if (lbCount) {
+                lbCount.textContent = `${activeIdx + 1} / ${triggers.length}`;
+            }
+            if (panel && panel.id) {
+                activateWorkspaceTab(panel.id);
+            }
+        }
+
+        function openLightbox(index) {
+            renderLightbox(index);
+            lightbox.classList.add('open');
+            lightbox.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            if (lbClose) lbClose.focus();
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('open');
+            lightbox.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        triggers.forEach((tr, idx) => {
+            tr.addEventListener('click', () => openLightbox(idx));
+        });
+
+        lightbox.querySelectorAll('[data-lb-close="true"]').forEach(el => {
+            el.addEventListener('click', closeLightbox);
+        });
+        if (lbClose) lbClose.addEventListener('click', closeLightbox);
+        if (lbPrev) lbPrev.addEventListener('click', () => renderLightbox(activeIdx - 1));
+        if (lbNext) lbNext.addEventListener('click', () => renderLightbox(activeIdx + 1));
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('open')) return;
+            if (e.key === 'Escape') {
+                closeLightbox();
+            } else if (e.key === 'ArrowLeft') {
+                renderLightbox(activeIdx - 1);
+            } else if (e.key === 'ArrowRight') {
+                renderLightbox(activeIdx + 1);
+            }
+        });
+    }
 
     // 4. FAQ Accordion
     const faqItems = document.querySelectorAll('.faq-item');
