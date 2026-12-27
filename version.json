@@ -2,9 +2,9 @@
   "version": "1.0.1",
   "release_date": "2026-12-27",
   "patch_url": "https://github.com/minabasel7/bimanvil-website/releases/download/v1.0.1/patch-v1.0.1.zip",
-  "patch_size_mb": 30.41,
+  "patch_size_mb": 30.42,
   "download_url": "https://github.com/minabasel7/bimanvil-website/releases/download/v1.0.1/BIMAnvil_Setup.exe",
-  "installer_size_mb": 235.34,
+  "installer_size_mb": 235.32,
   "requires_full_installer": true,
   "release_notes": "BIM Anvil official production release v1.0.1."
 }
