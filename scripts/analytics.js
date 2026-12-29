@@ -193,7 +193,7 @@
             track('free_trial_download_click', {
                 location: loc,
                 button_text: label,
-                release_tag: 'v1.0.1',
+                release_tag: 'v1.0.2',
                 asset: 'BIMAnvil_Setup.exe',
                 href: href,
                 click_type: evt.type,
